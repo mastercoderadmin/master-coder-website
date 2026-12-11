@@ -1,0 +1,596 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Master Coder offers career-focused professional training in Data Analytics, Digital Marketing and AI Engineering.">
+  <title>Master Coder | Professional Learning. Real-World Skills.</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --green: #526b45;
+      --green-dark: #344b31;
+      --brown: #80634b;
+      --cream: #f8f7f2;
+      --white: #ffffff;
+      --ink: #252a24;
+      --muted: #70756d;
+      --line: #e8e8df;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: "DM Sans", sans-serif;
+      color: var(--ink);
+      background: var(--white);
+      line-height: 1.6;
+    }
+
+    h1, h2, h3, .brand {
+      font-family: "Manrope", sans-serif;
+    }
+
+    a { color: inherit; text-decoration: none; }
+
+    .container {
+      width: min(1120px, 90%);
+      margin: auto;
+    }
+
+    .announcement {
+      background: var(--green-dark);
+      color: #f5f5ed;
+      text-align: center;
+      padding: 9px 15px;
+      font-size: 12px;
+      letter-spacing: .4px;
+    }
+
+    header {
+      background: rgba(255,255,255,.96);
+      border-bottom: 1px solid var(--line);
+      position: sticky;
+      top: 0;
+      z-index: 10;
+    }
+
+    .navbar {
+      min-height: 78px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+    }
+
+    .brand {
+      font-size: 23px;
+      font-weight: 800;
+      letter-spacing: -1px;
+    }
+
+    .brand span { color: var(--green); }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 30px;
+      font-size: 13px;
+      color: #4d524a;
+    }
+
+    .nav-links a:hover { color: var(--green); }
+
+    .button {
+      display: inline-block;
+      background: var(--green);
+      color: white;
+      padding: 13px 21px;
+      border-radius: 5px;
+      font-size: 13px;
+      font-weight: 600;
+      transition: .2s ease;
+    }
+
+    .button:hover {
+      background: var(--green-dark);
+      transform: translateY(-2px);
+    }
+
+    .button-outline {
+      background: transparent;
+      border: 1px solid var(--green);
+      color: var(--green);
+    }
+
+    .button-outline:hover { color: white; }
+
+    .hero {
+      background: var(--cream);
+      padding: 105px 0 100px;
+    }
+
+    .hero-content { max-width: 760px; }
+
+    .eyebrow {
+      color: var(--green);
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      margin-bottom: 20px;
+    }
+
+    .hero h1 {
+      font-size: clamp(42px, 6vw, 68px);
+      line-height: 1.12;
+      letter-spacing: -3px;
+      max-width: 750px;
+      margin-bottom: 23px;
+    }
+
+    .hero h1 span { color: var(--green); }
+
+    .hero p {
+      max-width: 590px;
+      color: var(--muted);
+      font-size: 17px;
+      margin-bottom: 32px;
+    }
+
+    .hero-actions {
+      display: flex;
+      gap: 13px;
+      flex-wrap: wrap;
+    }
+
+    .hero-note {
+      margin-top: 52px;
+      padding-top: 22px;
+      border-top: 1px solid #dedfd5;
+      color: #777b72;
+      font-size: 12px;
+      letter-spacing: .5px;
+    }
+
+    section { padding: 85px 0; }
+
+    .section-heading {
+      max-width: 650px;
+      margin-bottom: 42px;
+    }
+
+    .section-heading h2 {
+      font-size: clamp(30px, 4vw, 42px);
+      line-height: 1.2;
+      letter-spacing: -1.5px;
+      margin-bottom: 14px;
+    }
+
+    .section-heading p {
+      color: var(--muted);
+      font-size: 15px;
+    }
+
+    .course-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+    }
+
+    .course-card {
+      border: 1px solid var(--line);
+      padding: 29px;
+      border-radius: 8px;
+      background: white;
+      transition: .2s ease;
+    }
+
+    .course-card:hover {
+      border-color: #aab69f;
+      transform: translateY(-4px);
+    }
+
+    .course-number {
+      color: var(--brown);
+      font-size: 12px;
+      letter-spacing: 1px;
+      margin-bottom: 25px;
+    }
+
+    .course-card h3 {
+      font-size: 21px;
+      margin-bottom: 12px;
+    }
+
+    .course-card p {
+      color: var(--muted);
+      font-size: 14px;
+      min-height: 90px;
+    }
+
+    .course-card a {
+      display: inline-block;
+      color: var(--green);
+      font-size: 13px;
+      font-weight: 700;
+      margin-top: 22px;
+    }
+
+    .about { background: var(--cream); }
+
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 65px;
+      align-items: center;
+    }
+
+    .about h2 {
+      font-size: clamp(30px, 4vw, 42px);
+      line-height: 1.2;
+      letter-spacing: -1.5px;
+      margin-bottom: 20px;
+    }
+
+    .about p {
+      color: var(--muted);
+      margin-bottom: 17px;
+      font-size: 15px;
+    }
+
+    .about-panel {
+      background: var(--green-dark);
+      color: white;
+      padding: 42px;
+      border-radius: 8px;
+    }
+
+    .about-panel .small-label {
+      color: #c7d0bd;
+      text-transform: uppercase;
+      font-size: 11px;
+      letter-spacing: 2px;
+      margin-bottom: 20px;
+    }
+
+    .about-panel h3 {
+      font-size: 29px;
+      line-height: 1.3;
+      margin-bottom: 17px;
+    }
+
+    .about-panel p {
+      color: #e0e5dc;
+      font-size: 14px;
+      margin: 0;
+    }
+
+    .approach-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 30px;
+    }
+
+    .approach-item {
+      border-top: 2px solid var(--green);
+      padding-top: 22px;
+    }
+
+    .approach-item h3 {
+      font-size: 19px;
+      margin-bottom: 10px;
+    }
+
+    .approach-item p {
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    .stories { background: var(--cream); }
+
+    .story-panel {
+      border: 1px solid var(--line);
+      background: white;
+      padding: 35px;
+      border-radius: 8px;
+      max-width: 750px;
+    }
+
+    .story-panel h3 {
+      font-size: 21px;
+      margin-bottom: 10px;
+    }
+
+    .story-panel p {
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    .contact {
+      background: var(--green-dark);
+      color: white;
+      text-align: center;
+    }
+
+    .contact .eyebrow { color: #cbd7c1; }
+
+    .contact h2 {
+      font-size: clamp(32px, 5vw, 46px);
+      line-height: 1.2;
+      letter-spacing: -1.5px;
+      margin-bottom: 17px;
+    }
+
+    .contact p {
+      color: #e0e5dc;
+      max-width: 570px;
+      margin: 0 auto 28px;
+      font-size: 15px;
+    }
+
+    .contact .button {
+      background: white;
+      color: var(--green-dark);
+    }
+
+    footer {
+      background: #222b21;
+      color: #e9ede5;
+      padding: 35px 0;
+    }
+
+    .footer-content {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+
+    footer .brand { font-size: 20px; }
+
+    footer p, footer a {
+      color: #bdc5b9;
+      font-size: 12px;
+    }
+
+    .footer-links {
+      display: flex;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+
+    @media (max-width: 760px) {
+      .navbar { min-height: 68px; }
+      .nav-links { display: none; }
+      .hero { padding: 75px 0; }
+      section { padding: 65px 0; }
+      .course-grid, .approach-grid, .about-grid {
+        grid-template-columns: 1fr;
+      }
+      .about-grid { gap: 30px; }
+      .course-card p { min-height: auto; }
+      .hero h1 { letter-spacing: -2px; }
+    }
+  </style>
+</head>
+
+<body>
+  <div class="announcement">
+    Professional learning. Real-world skills.
+  </div>
+
+  <header>
+    <div class="container navbar">
+      <a class="brand" href="#">Master <span>Coder.</span></a>
+
+      <nav class="nav-links">
+        <a href="#home">Home</a>
+        <a href="#courses">Courses</a>
+        <a href="#about">About</a>
+        <a href="#approach">Our Approach</a>
+        <a href="#contact">Contact</a>
+      </nav>
+
+      <a class="button" href="#contact">Enquire Now</a>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" id="home">
+      <div class="container">
+        <div class="hero-content">
+          <div class="eyebrow">Learn. Apply. Advance.</div>
+          <h1>Build skills.<br><span>Shape your future.</span></h1>
+          <p>
+            Career-focused professional training designed to help you
+            understand emerging technologies, develop practical skills
+            and move forward with confidence.
+          </p>
+          <div class="hero-actions">
+            <a class="button" href="#courses">Explore Programmes</a>
+            <a class="button button-outline" href="#about">Discover Master Coder</a>
+          </div>
+          <div class="hero-note">
+            DATA ANALYTICS &nbsp; · &nbsp; DIGITAL MARKETING &nbsp; · &nbsp; AI ENGINEERING
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="courses">
+      <div class="container">
+        <div class="section-heading">
+          <div class="eyebrow">Our Programmes</div>
+          <h2>Knowledge that moves you forward.</h2>
+          <p>
+            Explore learning pathways designed around relevant
+            professional skills and practical application.
+          </p>
+        </div>
+
+        <div class="course-grid">
+          <article class="course-card">
+            <div class="course-number">01 / ANALYTICS</div>
+            <h3>Data Analytics</h3>
+            <p>
+              Develop the ability to work with data, understand insights
+              and support better business decisions.
+            </p>
+            <a href="#contact">Enquire about this programme →</a>
+          </article>
+
+          <article class="course-card">
+            <div class="course-number">02 / DIGITAL</div>
+            <h3>Digital Marketing</h3>
+            <p>
+              Explore digital platforms, marketing strategy, audience
+              engagement and performance-driven thinking.
+            </p>
+            <a href="#contact">Enquire about this programme →</a>
+          </article>
+
+          <article class="course-card">
+            <div class="course-number">03 / TECHNOLOGY</div>
+            <h3>AI Engineering</h3>
+            <p>
+              Begin exploring artificial intelligence, modern tools
+              and the technologies shaping tomorrow.
+            </p>
+            <a href="#contact">Enquire about this programme →</a>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="about" id="about">
+      <div class="container about-grid">
+        <div>
+          <div class="eyebrow">About Master Coder</div>
+          <h2>Learning with purpose. Growing with direction.</h2>
+          <p>
+            Master Coder is a professional learning initiative focused
+            on career-oriented education across technology and digital
+            disciplines.
+          </p>
+          <p>
+            Our aim is to make learning meaningful by connecting
+            concepts with practical understanding and real-world
+            applications.
+          </p>
+          <a class="button" href="#contact">Get in Touch</a>
+        </div>
+
+        <div class="about-panel">
+          <div class="small-label">Our philosophy</div>
+          <h3>Professional learning. Real-world skills.</h3>
+          <p>
+            We believe that good education should do more than
+            introduce concepts. It should help learners build
+            understanding, confidence and the ability to apply
+            what they learn.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <section id="approach">
+      <div class="container">
+        <div class="section-heading">
+          <div class="eyebrow">The Master Coder Approach</div>
+          <h2>A clearer way to move ahead.</h2>
+          <p>
+            A learning philosophy centred on relevance, understanding
+            and professional growth.
+          </p>
+        </div>
+
+        <div class="approach-grid">
+          <div class="approach-item">
+            <h3>Relevant Learning</h3>
+            <p>
+              Focus on skills and disciplines that connect with
+              today's evolving professional landscape.
+            </p>
+          </div>
+          <div class="approach-item">
+            <h3>Practical Understanding</h3>
+            <p>
+              Connect concepts with practical examples and
+              meaningful applications.
+            </p>
+          </div>
+          <div class="approach-item">
+            <h3>Career Direction</h3>
+            <p>
+              Build knowledge and confidence to make informed
+              decisions about your professional journey.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="stories">
+      <div class="container">
+        <div class="section-heading">
+          <div class="eyebrow">Learner Experiences</div>
+          <h2>Real journeys. Honest experiences.</h2>
+          <p>
+            As our learning community grows, this space will feature
+            genuine learner feedback and experiences.
+          </p>
+        </div>
+
+        <div class="story-panel">
+          <h3>Student stories are coming soon.</h3>
+          <p>
+            We will share verified testimonials and learner experiences
+            here as they become available.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <section class="contact" id="contact">
+      <div class="container">
+        <div class="eyebrow">Start a Conversation</div>
+        <h2>Your next chapter starts with learning.</h2>
+        <p>
+          Interested in our programmes or want to know more?
+          Connect with the Master Coder team.
+        </p>
+        <a class="button" href="mailto:info@mastercoder.in?subject=Master%20Coder%20Programme%20Enquiry">
+          Enquire with Us
+        </a>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container footer-content">
+      <div>
+        <div class="brand">Master <span>Coder.</span></div>
+        <p>Professional Learning. Real-World Skills.</p>
+      </div>
+      <div class="footer-links">
+        <a href="#courses">Programmes</a>
+        <a href="#about">About</a>
+        <a href="mailto:info@mastercoder.in">Email Us</a>
+      </div>
+      <p>©️ <span id="year"></span> Master Coder. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <script>
+    document.getElementById("year").textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
